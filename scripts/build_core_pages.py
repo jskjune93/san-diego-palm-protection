@@ -474,7 +474,7 @@ PAGES: dict[str, dict] = {
         "description": "South American palm weevil treatment in San Diego for high-value Canary Island date, Chilean wine, and Bismarck palms.",
         "eyebrow": "Protection and treatment",
         "h1": "South American Palm Weevil Treatment in San Diego",
-        "lede": "I believe valuable mature palms deserve a prevention plan before obvious decline. I assess the palm and site, carry out appropriate licensed South American palm weevil treatment and follow its condition. Canary Island date palms are my primary focus; Chilean wine and Bismarck palms also belong in the conversation.",
+        "lede": "Ongoing care starts with a close look at your palm. In Rancho Bernardo, Old Escondido and nearby communities, I check the crown and site and explain whether prevention, treatment or monitoring makes sense.",
         "image": "images/field-gallery/cidp-treatment-crown-banner.webp",
         "hero_position": "center 34%",
         "hero_position_mobile": "center 28%",
