@@ -1,3 +1,5 @@
+Owner December4,2026 ACT-455 supersedes the older website weekly maximum and Tuesday-only skip below: website at least weekly with additional distinct useful updates; GBP once per rolling7days; primary Tuesday plus Friday recovery check. Late check-ins evaluate due receipts. No catch-up bursts or filler.
+
 # SDPP website guardrails
 
 - Owner-approved November 7, 2026: apply `docs/brand-voice.txt` to every public copy change. SDPP is the outspoken local steward: personally accountable, observant, protective of the landscape, direct and approachable. Express a relevant conviction supported by actual work; generic information-only prose is insufficient where an editorial position would help. Preserve evidence, privacy, licensing and uncertainty boundaries. The owner approved retrospective website/social voice revisions in Define SDPP brand personality. This copy authority does not create a new posting cadence or advertising budget.
