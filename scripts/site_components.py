@@ -250,6 +250,11 @@ def page(*, filename: str, title: str, description: str, eyebrow: str, h1: str,
     report_page = filename == "report-a-palm.html"
     if filename == "south-american-palm-weevil-treatment-san-diego.html":
         primary_label = "Request a Palm Weevil Assessment"
+        secondary_action = (
+            '<a class="button button-quiet" data-conversion="text" href="sms:+12624923135">Text a Palm Photo</a>'
+            f'<a class="text-link" data-conversion="call" href="tel:2624923135">Call {PHONE}</a>'
+        )
+        hero_note = '<p class="lede">Text your city, palm count, one whole-palm photo and one crown photo taken from the ground. I’ll use them to help you decide the next step.</p>'
     if filename in {"index.html", "quarterly-palm-care-san-diego.html", "palm-records-monitoring-verification.html"}:
         secondary_action += '<a class="button button-quiet" data-conversion="text" href="sms:+12624923135">Text a Palm Photo</a>'
     if report_page:

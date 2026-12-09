@@ -95,3 +95,5 @@ Local and species pages retain search/discovery roles but point into the canonic
 | `/palm-journal/four-canary-palms-one-continuing-record.html` | new / generated | Field evidence: continuing palm care and assessment inquiry |
 
 | `/palm-journal/canary-island-date-palm-changing-between-treatments.html` | new / generated | Owner guidance and field evidence: changing Canary palm, SAPW questions and assessment inquiry |
+
+| `/palm-journal/fallbrook-five-canary-palms-first-visit.html` | new / generated | Fallbrook field work and first-visit guidance for Canary Island date palm owners |

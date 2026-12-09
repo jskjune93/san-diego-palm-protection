@@ -49,7 +49,7 @@ TOPIC_SECTIONS = [
         "title": "South American Palm Weevil & Treatment",
         "description": "What the local threat looks like, why early action matters, and how treatment and monitoring fit together.",
         "slugs": [
-            "canary-island-date-palm-changing-between-treatments", "do-i-need-to-spray-the-crown", "i-have-seen-this-pattern-before", "september-treatment-day", "when-sapw-became-local",
+            "fallbrook-five-canary-palms-first-visit", "canary-island-date-palm-changing-between-treatments", "do-i-need-to-spray-the-crown", "i-have-seen-this-pattern-before", "september-treatment-day", "when-sapw-became-local",
         ],
     },
     {

@@ -1408,6 +1408,13 @@
       "publication_decision": "approved_document_commentary",
       "owner_authorization_date": "2026-11-02",
       "presentation_risk": "Only the existing crown/systemic explainer route; manufacturer attribution, no endorsement implication, handwriting not application instructions; image pixels unchanged and all private metadata removed except orientation."
+    },
+    "images/palm-journal/fallbrook-five-canary-palms-first-visit/canary-island-date-palm-treatment-fallbrook-2026-12-06.jpg": {
+      "sha256": "c8e8800b1b3ff30651cb31629b7474d10c5c14996e771607e76d15f0cccbfc4b",
+      "classification": "confirmed_original_sdpp",
+      "source_basis": "SDPP field photograph from December 6, 2026. Uses the metadata-free public derivative documented in ACT-493. Reviewed for the authorized Fallbrook case on December 8.",
+      "publication_decision": "approved_public",
+      "presentation_risk": "Ground-level work view. City only. No private contact, address, bystander, or treatment outcome shown."
     }
   },
   "approved_derivative_sources": {
