@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://www.sandiegopalmprotection.com"
 PHONE = "262-492-3135"
 EMAIL = "sandiegopalmprotection@gmail.com"
+GBP_URL = "https://www.google.com/maps?cid=17789654907188802512"
 CUSTOMER_MAP = "images/palm-journal/where-we-care-for-palms-october-2026/sdpp-customer-map-2026-10-03.webp"
 INQUIRY = json.loads((ROOT / "site-config" / "inquiry.json").read_text(encoding="utf-8"))
 
@@ -79,6 +80,7 @@ def head(title: str, description: str, path: str, image: str = "Old-Escondido_fu
              "url": BASE_URL + "/", "logo": BASE_URL + "/logo.png", "image": image_url,
              "telephone": "+1-262-492-3135", "email": EMAIL,
              "description": description, "areaServed": ["San Diego County", "North County San Diego", "Escondido"],
+             "sameAs": [GBP_URL],
              "founder": {"@type": "Person", "name": "John Krause", "url": BASE_URL + "/about.html"}}
         ])
     if path != "index.html":
