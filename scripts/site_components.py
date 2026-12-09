@@ -80,7 +80,7 @@ def head(title: str, description: str, path: str, image: str = "Old-Escondido_fu
              "url": BASE_URL + "/", "logo": BASE_URL + "/logo.png", "image": image_url,
              "telephone": "+1-262-492-3135", "email": EMAIL,
              "description": description, "areaServed": ["San Diego County", "North County San Diego", "Escondido"],
-             "sameAs": [GBP_URL],
+             "sameAs": [GBP_URL, "https://nextdoor.com/page/san-diego-palm-protection-escondido-ca/"],
              "founder": {"@type": "Person", "name": "John Krause", "url": BASE_URL + "/about.html"}}
         ])
     if path != "index.html":

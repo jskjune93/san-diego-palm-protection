@@ -265,6 +265,7 @@ PAGES: dict[str, dict] = {
     <p>I started SDPP after confronting South American palm weevil activity and palm loss on my own Old Escondido property. That experience made the threat very real to me&mdash;and made me look more closely at how many mature palms across our neighborhoods could be lost without earlier attention.</p>
     <p>Wisconsin native with an Environmental Science B.S. from the University of Minnesota and time in the Naval Service.</p>
     <p>Today, based in Old Escondido, I specialize in South American palm weevil prevention and licensed treatment for high-value palms throughout San Diego County. Canary Island date palms remain my primary focus; I also protect Chilean wine and Bismarck palms where the species, site, pest pressure, and treatment label support the work. I visit your property, carry out the treatment, keep the photographs and service records, and answer your questions between visits.</p>
+    <p><a href="https://nextdoor.com/page/san-diego-palm-protection-escondido-ca/">Find SDPP on Nextdoor</a> for neighborhood palm-care posts.</p>
   </div>
 </div>
 </div>''') +
