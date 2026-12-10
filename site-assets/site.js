@@ -125,6 +125,7 @@
   const button = document.querySelector('.nav-toggle');
   const nav = document.querySelector('#primary-nav');
   if (button && nav) {
+    button.dataset.ready = '';
     const close = () => { button.setAttribute('aria-expanded', 'false'); nav.removeAttribute('data-open'); document.body.style.overflow = ''; };
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
@@ -133,8 +134,22 @@
       document.body.style.overflow = open ? 'hidden' : '';
     });
     nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { close(); button.focus(); } });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+        close();
+        button.focus();
+      }
+    });
     matchMedia('(min-width: 981px)').addEventListener('change', close);
+  }
+  const pageHero = document.querySelector('.page-hero');
+  const quickContact = document.querySelector('.mobile-contact-bar');
+  if (pageHero && quickContact && 'IntersectionObserver' in window) {
+    quickContact.setAttribute('data-hero-visible', '');
+    const observer = new IntersectionObserver(([entry]) => {
+      quickContact.toggleAttribute('data-hero-visible', entry.isIntersecting);
+    });
+    observer.observe(pageHero);
   }
   const recordConversion = action => {
     if (!action) return;

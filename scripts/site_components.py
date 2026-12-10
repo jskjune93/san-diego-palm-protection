@@ -117,10 +117,20 @@ def head(title: str, description: str, path: str, image: str = "Old-Escondido_fu
   <!-- SDPP analytics integration point: existing measurement configuration is preserved; no identifier is invented here. -->"""
 
 
-def header(relative_root: str = "./", residential_primary: bool = False) -> str:
+def header(relative_root: str = "./", residential_primary: bool = False, current: str = "") -> str:
     action_label = "Request Assessment"
     action_anchor = "homeowner-inquiry"
     action_event = "homeowner-inquiry-initiation"
+    links = (
+        ("palm-records-monitoring-verification.html", "Services"),
+        ("palm-proof-examples.html", "Field Work"),
+        ("palm-journal-new.html", "Palm Journal"),
+        ("about.html", "About"),
+    )
+    nav_links = "\n      ".join(
+        f'<a href="{relative_root}{path}"' + (' aria-current="page"' if path == current else '') + f'>{label}</a>'
+        for path, label in links
+    )
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="nav-shell">
@@ -128,12 +138,9 @@ def header(relative_root: str = "./", residential_primary: bool = False) -> str:
       <img src="{relative_root}logo.png" alt="" width="54" height="54">
       <span><strong>San Diego</strong><small>Palm Protection</small></span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Open navigation</span><span aria-hidden="true"></span></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-      <a href="{relative_root}palm-records-monitoring-verification.html">Services</a>
-      <a href="{relative_root}palm-proof-examples.html">Field Work</a>
-      <a href="{relative_root}palm-journal-new.html">Palm Journal</a>
-      <a href="{relative_root}about.html">About</a>
+      {nav_links}
       <a class="nav-phone" data-conversion="call" href="tel:2624923135">Call or Text</a>
       <a class="button button-small" data-conversion="{action_event}" href="{relative_root}palm-records-monitoring-verification.html#{action_anchor}">{action_label}</a>
     </nav>
@@ -193,7 +200,7 @@ def inquiry(relative_root: str = "./", residential_primary: bool = False) -> str
 </section>"""
 
 
-def footer(relative_root: str = "./", residential_primary: bool = False) -> str:
+def footer(relative_root: str = "./", residential_primary: bool = False, *, quick_contact: bool = True) -> str:
     licensing_statement = escape(public_credentials()["licensing_statement"])
     return f"""<footer class="site-footer">
   <div class="footer-grid">
@@ -205,7 +212,7 @@ def footer(relative_root: str = "./", residential_primary: bool = False) -> str:
   <p class="footer-legal">{licensing_statement}</p>
 </footer>
 <script src="{relative_root}site-assets/site.js?v={asset_version('site-assets/site.js')}" defer></script>
-{mobile_contact(relative_root, residential_primary)}"""
+{mobile_contact(relative_root, residential_primary) if quick_contact else ''}"""
 
 
 def mobile_contact(relative_root: str = "./", residential_primary: bool = False) -> str:
@@ -225,7 +232,6 @@ def page(*, filename: str, title: str, description: str, eyebrow: str, h1: str,
          publish_extra_schema: bool = False) -> str:
     public = public_credentials()
     hero_note = ""
-    hero_trust = ""
     residential_trust = (
         '<p class="hero-trust-line">Your assessment is completed by John Krause, owner of San Diego Palm Protection and holder of '
         f'{escape(public["business_license"])} and {escape(public["individual_license"])}, {escape(public["category"])}. <strong>{escape(public["insurance"])}</strong></p>'
@@ -237,28 +243,27 @@ def page(*, filename: str, title: str, description: str, eyebrow: str, h1: str,
         "palm-stewardship-plans.html", "quarterly-palm-care-san-diego.html",
         "canary-island-date-palm-care-san-diego.html", "palm-care-escondido.html",
         "palm-care-poway.html", "palm-care-rancho-santa-fe.html",
+        "about.html", "palm-proof-examples.html", "palm-faq-san-diego.html",
     }
-    organization_page = not residential_page
     primary_href = f"{relative_root}palm-records-monitoring-verification.html#{'homeowner-inquiry' if residential_page else 'organization-inquiry'}"
     primary_label = "Request a Palm Assessment" if residential_page else "Discuss Your Palm Portfolio"
     primary_event = "homeowner-inquiry-initiation" if residential_page else "organization-inquiry-initiation"
-    if filename == "index.html":
-        primary_href = f"{relative_root}palm-records-monitoring-verification.html#homeowner-inquiry"
-        primary_label = "Request a Palm Assessment"
-        primary_event = "homeowner-inquiry-initiation"
-        secondary_action = f'<a class="button button-quiet" data-conversion="call" href="tel:2624923135">Call or Text {PHONE}</a><a class="text-link" href="{relative_root}palm-proof-examples.html">View Field Work</a>'
-    else:
-        secondary_action = f'<a class="button button-quiet" data-conversion="call" href="tel:2624923135">Call or Text {PHONE}</a>'
+    secondary_action = f'<a class="button button-quiet" data-conversion="call" href="tel:2624923135">Call {PHONE}</a>'
+    hero_contacts = ""
     report_page = filename == "report-a-palm.html"
     if filename == "south-american-palm-weevil-treatment-san-diego.html":
         primary_label = "Request a Palm Weevil Assessment"
-        secondary_action = (
-            '<a class="button button-quiet" data-conversion="text" href="sms:+12624923135">Text a Palm Photo</a>'
-            f'<a class="text-link" data-conversion="call" href="tel:2624923135">Call {PHONE}</a>'
+        hero_note = '<p class="hero-contact-note">Text your city, palm count, and two photos from the ground: one of the whole palm and one of the crown.</p>'
+    if filename in {"index.html", "quarterly-palm-care-san-diego.html", "palm-records-monitoring-verification.html", "south-american-palm-weevil-treatment-san-diego.html"}:
+        hero_contacts = (
+            '<div class="hero-contact-links" role="group" aria-label="Contact John">'
+            f'<a data-conversion="call" href="tel:2624923135">Call {PHONE}</a>'
+            '<a data-conversion="text" href="sms:+12624923135">Text a Palm Photo</a></div>'
         )
-        hero_note = '<p class="lede">Text your city, palm count, one whole-palm photo and one crown photo taken from the ground. I’ll use them to help you decide the next step.</p>'
-    if filename in {"index.html", "quarterly-palm-care-san-diego.html", "palm-records-monitoring-verification.html"}:
-        secondary_action += '<a class="button button-quiet" data-conversion="text" href="sms:+12624923135">Text a Palm Photo</a>'
+        if filename == "index.html":
+            secondary_action = f'<a class="hero-field-link" href="{relative_root}palm-proof-examples.html">View Field Work <span aria-hidden="true">→</span></a>'
+        else:
+            secondary_action, hero_contacts = hero_contacts, ""
     if report_page:
         primary_href = "https://sdpp-community-palm-map.san-diego-pa-2324.chatgpt.site/?report=1"
         primary_label = "Report a palm"
@@ -282,6 +287,7 @@ def page(*, filename: str, title: str, description: str, eyebrow: str, h1: str,
     main_classes = f"site-main site-main--{page_variant}"
     if filename == "index.html":
         main_classes += " homepage-content"
+    inquiry_page = filename == "palm-records-monitoring-verification.html"
     credential_rail = ""
     if not report_page:
         credential_block = homepage_credentials() if filename == "index.html" else (
@@ -293,18 +299,18 @@ def page(*, filename: str, title: str, description: str, eyebrow: str, h1: str,
 <head>
   {head(title, description, filename, image, extra_schema=extra_schema, relative_root=relative_root, publish_extra_schema=publish_extra_schema)}
 </head>
-<body>
-{header(relative_root, residential_page)}
+<body{' class="inquiry-page"' if inquiry_page else ''}>
+{header(relative_root, residential_page, filename)}
 <main id="main" class="{main_classes}">
   <section class="page-hero page-hero--{page_variant}" style="--hero-image:url('/{image}');--hero-position:{escape(hero_position)};--hero-position-mobile:{escape(hero_position_mobile or hero_position)}">
-    <div class="hero-inner"><div class="hero-copy"><p class="eyebrow">{escape(eyebrow)}</p><h1>{escape(h1)}</h1><p class="lede">{escape(lede)}</p>{hero_note}{hero_trust}{residential_trust}
-    <div class="button-row"><a class="button" data-conversion="{primary_event}" href="{primary_href}">{primary_label}</a>{secondary_action}</div></div></div>
+    <div class="hero-inner"><div class="hero-copy"><p class="eyebrow">{escape(eyebrow)}</p><h1>{escape(h1)}</h1><p class="lede">{escape(lede)}</p>{residential_trust}
+    <div class="button-row"><a class="button" data-conversion="{primary_event}" href="{primary_href}">{primary_label}</a>{secondary_action}</div>{hero_contacts}{hero_note}</div></div>
   </section>
 {credential_rail}
   {body}
 {inquiry_band}
 </main>
-{footer(relative_root, residential_page)}
+{footer(relative_root, residential_page, quick_contact=not inquiry_page)}
 </body>
 </html>
 """

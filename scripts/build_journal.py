@@ -257,12 +257,12 @@ def styles(relative_root: str = "./") -> str:
   <link rel="stylesheet" href="{relative_root}site-assets/journal.css?v={asset_version('site-assets/journal.css')}">'''
 
 
-def header(relative_root: str = "./") -> str:
-    return global_header(relative_root)
+def header(relative_root: str = "./", current: str = "") -> str:
+    return global_header(relative_root, current=current)
 
 
 def footer(relative_root: str = "./") -> str:
-    return global_footer(relative_root)
+    return global_footer(relative_root, residential_primary=True)
 
 
 def json_ld_index(entries: list[dict]) -> str:
@@ -359,7 +359,7 @@ def render_index(entries: list[dict]) -> None:
 </head>
 <body>
 <!-- {GENERATED_NOTE} -->
-{header('./')}
+{header('./', current="palm-journal-new.html")}
 <section class="hero">
   <div class="hero-inner">
     <span class="eyebrow">Palm Journal</span>
@@ -369,10 +369,16 @@ def render_index(entries: list[dict]) -> None:
 </section>
 <main id="main" class="journal-index">
   <section class="journal-start" aria-labelledby="start-here-heading">
-    <span class="category-label">Latest field note</span>
-    <h2 id="start-here-heading"><a href="{article_href(latest)}">{escape(latest['title'])}</a></h2>
-    <p>{escape(latest['excerpt'])}</p>
-    <p class="journal-start-links"><a href="./palm-journal/when-sapw-became-local.html">How SAPW became local</a><a href="./palm-journal/when-palms-were-california-gold/">When palms were California gold</a></p>
+    <div>
+      <span class="category-label">Latest field note</span>
+      <h2 id="start-here-heading"><a href="{article_href(latest)}">{escape(latest['title'])}</a></h2>
+      <p class="date-location">{escape(display_meta(latest))}</p>
+      <p>{escape(latest['excerpt'])}</p>
+    </div>
+    <nav class="journal-start-links" aria-label="From the Palm Journal">
+      <a href="./palm-journal/when-sapw-became-local.html">How SAPW became local</a>
+      <a href="./palm-journal/when-palms-were-california-gold/">When palms were California gold</a>
+    </nav>
   </section>
 
   <nav class="journal-topic-nav" aria-label="Palm Journal topics">
