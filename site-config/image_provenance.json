@@ -457,16 +457,16 @@
       "presentation_risk": "Approved for evidence-led presentation within documented caption limits"
     },
     "images/mexican-fan-palm-lean-curve.jpg": {
-      "sha256": "5dbe2cfaabc1709589edb39b38e6770fce52ebcb9998d790d60c3348fe0113dd",
+      "sha256": "ae7465c011baaac2e8d17c06868f8c963544e0ef67985dddf5cc052a2060586a",
       "classification": "unverified_or_uncertain",
-      "source_basis": "Repository upload without conclusive embedded ownership or license metadata",
+      "source_basis": "Repository upload without conclusive embedded ownership or license metadata December 9 public JPEG derivative retains original pixels, color data and display orientation. Camera identification and capture timestamp removed.",
       "publication_decision": "approved_context_only",
       "presentation_risk": "Must not imply SDPP performed depicted work"
     },
     "images/mexican-fan-palm_curvature.jpg": {
-      "sha256": "3a1eb0cd93e4586cb08449c1b8c02e80c5edbfb6c2edfa034432dc71b11b1b86",
+      "sha256": "34f8d07da8e78deb8adb27daf58e58062f50faffedd1e179d1c177149283ee8c",
       "classification": "unverified_or_uncertain",
-      "source_basis": "Repository upload without conclusive embedded ownership or license metadata",
+      "source_basis": "Repository upload without conclusive embedded ownership or license metadata December 9 public JPEG derivative retains original pixels, color data and display orientation. Camera identification and capture timestamp removed.",
       "publication_decision": "approved_context_only",
       "presentation_risk": "Must not imply SDPP performed depicted work"
     },
@@ -506,23 +506,23 @@
       "presentation_risk": "Must not imply SDPP performed depicted work"
     },
     "images/old-escondido-own-cidp-crown-health-monitoring-02.jpg": {
-      "sha256": "b9561cf67379226a7e0626ec414a32a2a399ccc3a4d9454b8111f5adb16e61ca",
+      "sha256": "a938370f2ca778119ba6bca1c0841a608f6b240ded63a7fe572487c0629a076e",
       "classification": "unverified_or_uncertain",
-      "source_basis": "Repository upload without conclusive embedded ownership or license metadata",
+      "source_basis": "Repository upload without conclusive embedded ownership or license metadata December 9 public JPEG derivative retains original pixels, color data and display orientation. Camera identification and capture timestamp removed.",
       "publication_decision": "approved_context_only",
       "presentation_risk": "Must not imply SDPP performed depicted work"
     },
     "images/old-escondido-own-cidp-decline-observation-03.jpg": {
-      "sha256": "49a9415409f9d32c69b117559d7a2b5f874df1949d6161adaa77ddef940f06dd",
+      "sha256": "f9602835886aa7097ecaf3739662bf2833e9d34641977f01070c2977dac930b8",
       "classification": "unverified_or_uncertain",
-      "source_basis": "Repository upload without conclusive embedded ownership or license metadata",
+      "source_basis": "Repository upload without conclusive embedded ownership or license metadata December 9 public JPEG derivative retains original pixels, color data and display orientation. Camera identification and capture timestamp removed.",
       "publication_decision": "approved_context_only",
       "presentation_risk": "Must not imply SDPP performed depicted work"
     },
     "images/old-escondido-own-cidp-palm-weevil-monitoring-01.jpg": {
-      "sha256": "0d74f7e5ab43e6dbae28d7c62d3afe48ed15232b343384008d3405cab2ddc29b",
+      "sha256": "094e1802f7da1a6012108f61f83845ea17e958bf498012e78e7c86d3d2eb3003",
       "classification": "unverified_or_uncertain",
-      "source_basis": "Repository upload without conclusive embedded ownership or license metadata",
+      "source_basis": "Repository upload without conclusive embedded ownership or license metadata December 9 public JPEG derivative retains original pixels, color data and display orientation. Camera identification and capture timestamp removed.",
       "publication_decision": "approved_context_only",
       "presentation_risk": "Must not imply SDPP performed depicted work"
     },
