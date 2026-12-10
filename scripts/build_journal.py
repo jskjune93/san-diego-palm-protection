@@ -25,28 +25,36 @@ OLDER_INDEX_PATH = JOURNAL_DIR / "older-posts.html"
 OLDER_INDEX_URL = f"{BASE_URL}/palm-journal/older-posts.html"
 OLDER_INDEX_LASTMOD = "2026-10-09"
 
-OLDER_SLUGS = [
-    "monitoring-mature-cidp-after-palm-weevil-activity",
-    "old-escondido-mexican-fan-palm-curve",
-    "old-escondido-albert-h-beach-house-palms",
-    "old-escondido-cidp-icons-and-change",
-    "old-escondido-adult-sapw-declining-cidp",
-    "old-escondido-historic-canary-island-date-palm",
-    "old-escondido-palm-weevils",
-    "poway-old-winery-cidp",
-    "old-escondido-cidp-collection",
-    "grand-ave-old-escondido",
-    "grand-ave-cidp",
-    "rancho-santa-fe-palm-walk",
-    "healthy-palm-growth",
-    "cidp-assessment-local-palm-health-concerns",
-    "classic-old-escondido-canary-island-date-palm",
-]
+ARCHIVE_BY_TOPIC = {
+    "weevil-treatment": [
+        "old-escondido-adult-sapw-declining-cidp",
+        "old-escondido-palm-weevils",
+    ],
+    "care-stewardship": [
+        "monitoring-mature-cidp-after-palm-weevil-activity",
+        "healthy-palm-growth",
+        "cidp-assessment-local-palm-health-concerns",
+    ],
+    "places-history": [
+        "old-escondido-mexican-fan-palm-curve",
+        "old-escondido-albert-h-beach-house-palms",
+        "old-escondido-historic-canary-island-date-palm",
+        "poway-old-winery-cidp",
+        "old-escondido-cidp-collection",
+        "grand-ave-old-escondido",
+        "grand-ave-cidp",
+        "rancho-santa-fe-palm-walk",
+        "classic-old-escondido-canary-island-date-palm",
+    ],
+    "loss-preservation": ["old-escondido-cidp-icons-and-change"],
+}
+OLDER_SLUGS = [slug for slugs in ARCHIVE_BY_TOPIC.values() for slug in slugs]
 
 TOPIC_SECTIONS = [
     {
         "id": "weevil-treatment",
         "title": "South American Palm Weevil & Treatment",
+        "label": "Weevils & treatment",
         "description": "What the local threat looks like, why early action matters, and how treatment and monitoring fit together.",
         "slugs": [
             "fallbrook-five-canary-palms-first-visit", "canary-island-date-palm-changing-between-treatments", "do-i-need-to-spray-the-crown", "i-have-seen-this-pattern-before", "september-treatment-day", "when-sapw-became-local",
@@ -55,6 +63,7 @@ TOPIC_SECTIONS = [
     {
         "id": "care-stewardship",
         "title": "Palm Health, Monitoring & Stewardship",
+        "label": "Palm care & monitoring",
         "description": "Field observations about condition, continuity, baselines, and the work of caring for mature palms over time.",
         "slugs": [
             "four-canary-palms-one-continuing-record",
@@ -80,6 +89,7 @@ TOPIC_SECTIONS = [
     {
         "id": "places-history",
         "title": "Places, History & Landscape",
+        "label": "Places & history",
         "description": "The palms that give San Diego properties, streets, and historic neighborhoods their character.",
         "slugs": [
             "the-palms-that-complete-old-escondidos-historic-homes", "old-escondido-living-landmarks",
@@ -88,6 +98,7 @@ TOPIC_SECTIONS = [
     {
         "id": "loss-preservation",
         "title": "Loss, Change & Preservation",
+        "label": "Loss & preservation",
         "description": "What disappears, what can still be moved or protected, and why the landscape record matters.",
         "slugs": ["black-mountain-ranch-bismarck-palm-removal", "when-palms-were-california-gold", "las-palmas-no-reply-then-the-saws"],
     },
@@ -330,16 +341,18 @@ def render_index(entries: list[dict]) -> None:
         aliases = ''.join(f'<span id="{escape(anchor)}"></span>' for anchor in entry.get('legacy_aliases', []))
         return f'''        <li id="{escape(entry['legacy_anchor'])}">{aliases}
           <div class="journal-link-heading"><a href="{article_href(entry)}">{escape(entry['title'])}</a><span>{escape(display_meta(entry))}</span></div>
-          <p>{escape(entry['excerpt'])}</p>
+          <p class="journal-entry-excerpt">{escape(entry['excerpt'])}</p>
         </li>'''
 
     sections = []
     for section in TOPIC_SECTIONS:
-        links = [render_entry_link(article_entries[slug]) for slug in section["slugs"]]
+        slugs = section["slugs"] + ARCHIVE_BY_TOPIC[section["id"]]
+        grouped_entries = sorted((article_entries[slug] for slug in slugs), key=lambda entry: entry["date"], reverse=True)
+        links = [render_entry_link(entry) for entry in grouped_entries]
         if section["id"] == "loss-preservation":
             links.append('''        <li class="journal-collection-link">
           <div class="journal-link-heading"><a href="./palm-journal/documented-loss/">Documented Loss</a><span>Permanent Journal collection</span></div>
-          <p>Confirmed palm removals and losses, with a clear boundary between observed facts, assessment, and what remains unknown.</p>
+          <p class="journal-entry-excerpt">Confirmed palm removals and losses, with a clear boundary between observed facts, assessment, and what remains unknown.</p>
         </li>''')
         sections.append(f'''  <section class="journal-topic" id="{escape(section['id'])}" aria-labelledby="{escape(section['id'])}-heading">
     <h2 id="{escape(section['id'])}-heading">{escape(section['title'])}</h2>
@@ -356,45 +369,37 @@ def render_index(entries: list[dict]) -> None:
 <head>
 {shared_head('SDPP Palm Journal | Essays and Local Palm Field Notes', 'Choose SDPP Palm Journal essays and field notes by topic: South American palm weevil, treatment, palm care, San Diego landscapes, preservation, and documented loss.', f'{BASE_URL}/palm-journal-new.html', absolutize(og_entry['primary_image']), json_ld_index(entries))}
 {styles('./')}
+  <script src="./site-assets/journal-search.js?v={asset_version('site-assets/journal-search.js')}" defer></script>
 </head>
 <body>
 <!-- {GENERATED_NOTE} -->
 {header('./', current="palm-journal-new.html")}
-<section class="hero">
+<section class="hero journal-index-hero">
   <div class="hero-inner">
-    <span class="eyebrow">Palm Journal</span>
     <h1>The Palm Journal</h1>
-    <p class="lede">Essays, field notes, and local records about mature palms, South American palm weevil, stewardship, landscape history, and loss across San Diego County.</p>
+    <p class="lede">My field notes on palm weevil, caring for mature palms, and what’s changing across San Diego County.</p>
   </div>
 </section>
 <main id="main" class="journal-index">
-  <section class="journal-start" aria-labelledby="start-here-heading">
-    <div>
-      <span class="category-label">Latest field note</span>
-      <h2 id="start-here-heading"><a href="{article_href(latest)}">{escape(latest['title'])}</a></h2>
-      <p class="date-location">{escape(display_meta(latest))}</p>
-      <p>{escape(latest['excerpt'])}</p>
+  <div class="journal-finder">
+    <div role="search" class="journal-search" data-journal-search hidden>
+      <label for="journal-search">Search the journal</label>
+      <div class="journal-search-controls">
+        <input id="journal-search" type="search" placeholder="e.g. crown, Fallbrook, Bismarck">
+        <button type="button" data-clear-search>Clear</button>
+      </div>
     </div>
-    <nav class="journal-start-links" aria-label="From the Palm Journal">
-      <a href="./palm-journal/when-sapw-became-local.html">How SAPW became local</a>
-      <a href="./palm-journal/when-palms-were-california-gold/">When palms were California gold</a>
+    <nav class="journal-topic-nav" aria-label="Browse by topic">
+      <span>Browse by topic</span>
+      {''.join(f'<a href="#{escape(section["id"])}">{escape(section["label"])}</a>' for section in TOPIC_SECTIONS)}
     </nav>
-  </section>
-
-  <nav class="journal-topic-nav" aria-label="Palm Journal topics">
-    <span>Browse by topic</span>
-    {''.join(f'<a href="#{escape(section["id"])}">{escape(section["title"])}</a>' for section in TOPIC_SECTIONS)}
-    <a href="./palm-journal/older-posts.html">Older Journal Posts</a>
-  </nav>
+  </div>
+  <p class="journal-search-status" role="status" data-journal-search-status></p>
+  <p class="journal-latest" id="start-here-heading"><span class="category-label">Latest field note</span> <a href="{article_href(latest)}">{escape(latest['title'])}</a></p>
 
 {chr(10).join(sections)}
 
-  <section class="journal-archive-link" aria-labelledby="older-journal-heading">
-    <p class="category-label">The earlier notebook</p>
-    <h2 id="older-journal-heading">Older Journal Posts</h2>
-    <p>Return to the earlier field notes, neighborhood observations and dated photographs. These posts remain part of the continuing record.</p>
-    <p><a class="read-link" href="./palm-journal/older-posts.html">Browse older posts</a></p>
-  </section>
+  <p class="journal-archive-link" id="older-journal-heading"><a class="read-link" href="./palm-journal/older-posts.html">Older Journal Posts</a> in date order.</p>
 
   <p class="journal-related-resource"><strong>Related field resource:</strong> <a href="./urban-forest-palm-documentation.html#old-escondido-documentation-method">Old Escondido palm documentation for urban-forest decisions</a>.</p>
   <p class="journal-contribution"><a href="./report-a-palm.html">Report a palm on the community map.</a> Locations are approximate and reports are unverified.</p>

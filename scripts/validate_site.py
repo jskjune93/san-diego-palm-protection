@@ -250,10 +250,13 @@ def main() -> int:
         if entry.get("page"):
             directory_route = entry.get("directory_route", False)
             article = (ROOT / "palm-journal" / slug / "index.html") if directory_route else (ROOT / "palm-journal" / f"{slug}.html")
+            main_href = f"palm-journal/{slug}/" if directory_route else f"palm-journal/{slug}.html"
+            if entry["legacy_anchor"] not in ids_by_page[INDEX.resolve()] or main_href not in index_text:
+                errors.append(f"consolidated journal index does not contain {slug}")
             if slug in older_slugs:
                 expected_href = f"./{slug}/" if directory_route else f"./{slug}.html"
             else:
-                expected_href = f"palm-journal/{slug}/" if directory_route else f"palm-journal/{slug}.html"
+                expected_href = main_href
             if not article.exists():
                 errors.append(f"missing article page for {slug}")
             if expected_href not in catalog_text:
