@@ -268,12 +268,21 @@ def styles(relative_root: str = "./") -> str:
   <link rel="stylesheet" href="{relative_root}site-assets/journal.css?v={asset_version('site-assets/journal.css')}">'''
 
 
-def header(relative_root: str = "./", current: str = "") -> str:
-    return global_header(relative_root, current=current)
+def treatment_contact(html: str, relative_root: str, enabled: bool) -> str:
+    if not enabled:
+        return html
+    return html.replace(
+        f'data-conversion="homeowner-inquiry-initiation" href="{relative_root}palm-records-monitoring-verification.html#homeowner-inquiry">Request Assessment',
+        'data-conversion="treatment_case_cta" href="#book-palm-treatment">Book Treatment',
+    )
 
 
-def footer(relative_root: str = "./") -> str:
-    return global_footer(relative_root, residential_primary=True)
+def header(relative_root: str = "./", current: str = "", treatment_signup: bool = False) -> str:
+    return treatment_contact(global_header(relative_root, current=current), relative_root, treatment_signup)
+
+
+def footer(relative_root: str = "./", treatment_signup: bool = False) -> str:
+    return treatment_contact(global_footer(relative_root, residential_primary=True), relative_root, treatment_signup)
 
 
 def json_ld_index(entries: list[dict]) -> str:
@@ -703,7 +712,7 @@ def render_article(entry: dict, entries_by_slug: dict[str, dict]) -> None:
 </head>
 <body>
 <!-- {GENERATED_NOTE} -->
-{header(relative_root)}
+{header(relative_root, treatment_signup=entry.get('treatment_signup', False))}
 <section class="hero">
   <div class="hero-inner">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{relative_root}index.html">Home</a> / <a href="{relative_root}palm-journal-new.html">Palm Journal</a> / {escape(entry['title'])}</nav>
@@ -734,10 +743,15 @@ def render_article(entry: dict, entries_by_slug: dict[str, dict]) -> None:
     <p><a href="{relative_root}report-a-palm.html">Report a palm on the community map.</a> Locations are approximate and reports are unverified.</p>
   </section>
 </main>
-{footer(relative_root)}
+{footer(relative_root, treatment_signup=entry.get('treatment_signup', False))}
 </body>
 </html>
 '''
+    if entry.get('treatment_signup'):
+        html = html.replace(
+            f'<a href="{relative_root}palm-records-monitoring-verification.html#homeowner-inquiry" data-conversion="homeowner-inquiry-initiation">Request a palm assessment</a>',
+            '<a href="#book-palm-treatment" data-conversion="treatment_case_cta">Book palm treatment</a>',
+        )
     output_path = article_output_path(entry)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html, encoding="utf-8")
