@@ -69,5 +69,13 @@
     "exact_status": "San Diego Palm Protection provides owner-led South American palm weevil prevention and licensed treatment for valuable mature palms, with palm-specific fertilization, assessments, recurring care, decline response, and qualified-contractor coordination.",
     "scope_note": "Treatment recommendations and applications remain subject to the pesticide label, applicable law, site conditions, and agreed scope.",
     "effective_date": "2026-08-02"
+  },
+  "treatment_scheduling": {
+    "owner_confirmed_date": "2026-12-18",
+    "heading": "How soon can I treat your palms?",
+    "summary": "Same-day or next-day palm treatment is often available.",
+    "detail": "I serve Escondido, Poway and nearby North County communities. Call or text me with your city, palm count and photos to discuss treatment or an ongoing care program.",
+    "qualification": "Call or text to confirm current availability. Timing depends on the location, access, weather and whether treatment is appropriate for your palms.",
+    "guaranteed": false
   }
 }

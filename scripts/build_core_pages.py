@@ -647,6 +647,15 @@ def write_pages() -> None:
             "eyebrow": eyebrow, "h1": h1, "lede": lede, "image": image,
             "body": generic_body(filename),
         }
+    scheduling = json.loads((ROOT / "site-config" / "business_status.json").read_text(encoding="utf-8"))["treatment_scheduling"]
+    availability_routes = {"index.html", "south-american-palm-weevil-treatment-san-diego.html", "palm-care-escondido.html", "palm-care-poway.html", "palm-records-monitoring-verification.html"}
+    availability = section("Treatment availability", scheduling["heading"], scheduling["summary"],
+        f'<p>{escape(scheduling["detail"])}</p><p>{escape(scheduling["qualification"])}</p><div class="button-row"><a class="button" data-conversion="call" href="tel:+12624923135">Call John: 262-492-3135</a><a class="button button-secondary" data-conversion="text" href="sms:+12624923135">Text Palm Photos &amp; Check Availability</a></div>', "section-tint")
+    for filename in availability_routes:
+        pages[filename]["body"] = availability + pages[filename]["body"]
+    pages["palm-care-escondido.html"]["description"] = "Palm care and licensed palm weevil treatment in Escondido. Same-day or next-day treatment often available; call to confirm."
+    pages["palm-care-poway.html"]["description"] = "Palm care and licensed palm weevil treatment in Poway. Same-day or next-day treatment often available; call to confirm."
+    pages["south-american-palm-weevil-treatment-san-diego.html"]["description"] = "South American palm weevil prevention and licensed treatment in San Diego. Same-day or next-day treatment often available; call to confirm."
     hero_images = [data["image"] for data in pages.values()]
     pages["index.html"]["body"] += government_buyer_block() + customer_map()
     pages["urban-forest-palm-documentation.html"]["body"] = government_buyer_block() + pages["urban-forest-palm-documentation.html"]["body"]
