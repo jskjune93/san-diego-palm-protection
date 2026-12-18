@@ -743,6 +743,20 @@
       "publication_decision": "approved_original",
       "presentation_risk": "Approved for evidence-led presentation within documented caption limits"
     },
+    "images/palm-journal/when-sapw-became-local/what-we-stand-to-lose-poster.jpg": {
+      "sha256": "a637298bb79b31159492036b518099d0c0f7b2b6fd1acd946b3e2023d5a7e026",
+      "classification": "unverified_or_uncertain",
+      "source_basis": "Owner approved ACT-547 cut for release on 2026-12-18. Its previously published field footage includes context-only stills; original classifications are retained.",
+      "publication_decision": "approved_context_only",
+      "presentation_risk": "Separate field observations. Do not assert cause of pictured decline or imply SDPP performed pictured work."
+    },
+    "images/palm-journal/when-sapw-became-local/what-we-stand-to-lose.mp4": {
+      "sha256": "eeedfab9e2dce4af94d29d94f572373d0751ee1fb30590a2a3d40d3b2ddcd888",
+      "classification": "unverified_or_uncertain",
+      "source_basis": "Owner approved ACT-547 cut for release on 2026-12-18. Its previously published field footage includes context-only stills; original classifications are retained.",
+      "publication_decision": "approved_context_only",
+      "presentation_risk": "Separate field observations. Do not assert cause of pictured decline or imply SDPP performed pictured work."
+    },
     "journal-overview.jpg": {
       "sha256": "bcf56b37e1c5745b268123cbed5b79a85b4bb8ad14d75eab89a19d9dc5d6c949",
       "classification": "unverified_or_uncertain",
