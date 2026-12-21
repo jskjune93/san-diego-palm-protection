@@ -653,6 +653,17 @@ def write_pages() -> None:
         f'<p>{escape(scheduling["detail"])}</p><p>{escape(scheduling["qualification"])}</p><div class="button-row"><a class="button" data-conversion="call" href="tel:+12624923135">Call John: 262-492-3135</a><a class="button button-secondary" data-conversion="text" href="sms:+12624923135">Text Palm Photos &amp; Check Availability</a></div>', "section-tint")
     for filename in availability_routes:
         pages[filename]["body"] = availability + pages[filename]["body"]
+    # Rounded down from documented recurring care scopes, reviewed December 2026.
+    management = """
+    <section class="managed-palms" aria-label="Ongoing palm care" style="display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:center;background:#103f33;color:white;padding:2rem 5%">
+      <span style="font:normal clamp(3.5rem,6vw,5rem)/1 Georgia,serif;color:#eac980">75+</span>
+      <div style="border-left:1px solid #eac980;padding-left:clamp(1rem,3vw,2rem)">
+        <h2 style="margin:0;color:inherit;font:normal clamp(1.55rem,3.3vw,2.65rem)/1.15 Georgia,serif">Palms Under Management</h2>
+        <p style="margin:.5rem 0 0;color:inherit;text-wrap:balance">On active treatment plans in San Diego County</p>
+      </div>
+    </section>
+    """
+    pages["index.html"]["body"] = management.strip() + "\n  " + pages["index.html"]["body"]
     pages["palm-care-escondido.html"]["description"] = "Palm care and licensed palm weevil treatment in Escondido. Same-day or next-day treatment often available; call to confirm."
     pages["palm-care-poway.html"]["description"] = "Palm care and licensed palm weevil treatment in Poway. Same-day or next-day treatment often available; call to confirm."
     pages["south-american-palm-weevil-treatment-san-diego.html"]["description"] = "South American palm weevil prevention and licensed treatment in San Diego. Same-day or next-day treatment often available; call to confirm."
