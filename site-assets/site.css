@@ -253,3 +253,15 @@ form{max-width:900px}fieldset{border:1px solid var(--line);padding:22px;margin:0
 }
 
 .journal-index .journal-questions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.journal-index .journal-questions a{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:6px;background:#efe7d8;color:#153b2c;font-weight:700;text-decoration:none}.journal-index .journal-questions a:hover,.journal-index .journal-questions a:focus-visible{text-decoration:underline}
+
+.phone-options,.gallery-contact{display:flex;align-items:center;gap:6px;color:#fff;font-size:.9rem}
+.phone-options a,.gallery-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;color:var(--gold);font-weight:700;text-decoration:none}
+.gallery-contact{background:#092e21;justify-content:center;flex-wrap:wrap;padding:4px 8px;column-gap:clamp(8px,3vw,26px)}
+.phone-options a:hover,.gallery-contact a:hover{text-decoration:underline}
+.mobile-contact-bar{grid-template-columns:1fr 1fr minmax(0,2.45fr)}
+.mobile-contact-bar a{padding-inline:4px;text-align:center;line-height:1.2}
+.mobile-contact-bar a:nth-child(2){border-left:1px solid #ffffff45}
+
+.site-footer .footer-service-areas{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
+.site-footer .footer-service-areas a,.site-footer .footer-grid a{display:flex;align-items:center;min-height:48px;margin-block:0}
+@media(max-width:700px){.site-footer .footer-service-areas{align-items:flex-start;flex-direction:column}.site-footer .footer-service-areas strong{color:var(--gold)}}

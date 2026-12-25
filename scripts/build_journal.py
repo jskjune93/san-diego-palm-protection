@@ -747,7 +747,7 @@ def render_article(entry: dict, entries_by_slug: dict[str, dict]) -> None:
   <section class="assessment-cta" id="contact">
     <h2>{escape(entry.get("contact_heading", "Need help caring for your palm?"))}</h2>
     <p>{escape(entry.get("contact_prompt", "Tell me what has changed."))} Include your city when you <a href="sms:+12624923135">text John</a> or <a href="mailto:sandiegopalmprotection@gmail.com">email me</a>. Photos help me prepare for an on-site assessment.</p>
-    <p><a href="{relative_root}palm-records-monitoring-verification.html#homeowner-inquiry" data-conversion="homeowner-inquiry-initiation">Request a palm assessment</a> or <a href="tel:2624923135" data-conversion="call">call or text John</a>.</p>
+    <p><a href="{relative_root}palm-records-monitoring-verification.html#homeowner-inquiry" data-conversion="homeowner-inquiry-initiation">Request a palm assessment</a> or <a href="tel:2624923135" data-conversion="call">call John</a>.</p>
     <p><a href="{relative_root}report-a-palm.html">Report a palm on the community map.</a> Locations are approximate and reports are unverified.</p>
   </section>
 </main>

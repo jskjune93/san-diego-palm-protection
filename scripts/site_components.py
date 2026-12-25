@@ -141,7 +141,7 @@ def header(relative_root: str = "./", residential_primary: bool = False, current
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Menu</span><span aria-hidden="true"></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
       {nav_links}
-      <a class="nav-phone" data-conversion="call" href="tel:2624923135">Call or Text</a>
+      <span class="phone-options" role="group" aria-label="Call or Text"><a data-conversion="call" href="tel:2624923135">Call</a><span>or</span><a data-conversion="text" href="sms:+12624923135">Text</a></span>
       <a class="button button-small" data-conversion="{action_event}" href="{relative_root}palm-records-monitoring-verification.html#{action_anchor}">{action_label}</a>
     </nav>
   </div>
@@ -196,7 +196,7 @@ def inquiry(relative_root: str = "./", residential_primary: bool = False) -> str
     return f"""<section class="conversion-band" id="request" aria-labelledby="request-heading">
   <div><p class="eyebrow">Private inquiry</p><h2 id="request-heading">{escape(heading)}</h2>
   <p>{description}</p></div>
-  <div class="button-row">{primary}{secondary}<a class="text-link" data-conversion="call" href="tel:2624923135">Call or Text {PHONE}</a></div>
+  <div class="button-row">{primary}{secondary}<a class="text-link" data-conversion="call" href="tel:2624923135">Call {PHONE}</a><a class="text-link" data-conversion="text" href="sms:+12624923135">Text John</a></div>
 </section>"""
 
 
@@ -205,10 +205,10 @@ def footer(relative_root: str = "./", residential_primary: bool = False, *, quic
     return f"""<footer class="site-footer">
   <div class="footer-grid">
     <div><a class="footer-brand" href="{relative_root}index.html">San Diego Palm Protection</a><p>Owner-led South American palm weevil prevention, licensed treatment, and continuing care in San Diego County.</p></div>
-    <div><h2>Services</h2><a href="{relative_root}jacksonville-palm-health.html">Jacksonville-area inquiries</a><a href="{relative_root}palm-records-monitoring-verification.html">All palm services</a><a href="{relative_root}south-american-palm-weevil-treatment-san-diego.html">Palm weevil prevention &amp; treatment</a><a href="{relative_root}quarterly-palm-care-san-diego.html">Recurring stewardship</a><a href="{relative_root}urban-forest-palm-documentation.html">Urban forest support</a></div>
-    <div><h2>Resources</h2><a href="{relative_root}sapw.html">SAPW &amp; CIDP Photos</a><a href="{relative_root}about.html">About</a><a href="{relative_root}palm-proof-examples.html">Field work</a><a href="{relative_root}palm-journal-new.html">Palm Journal</a><a href="{relative_root}palm-faq-san-diego.html">Palm FAQ</a><a href="{relative_root}report-a-palm.html">Report a palm</a></div>
+    <div><h2>Services</h2><a href="{relative_root}palm-records-monitoring-verification.html">All palm services</a><a href="{relative_root}south-american-palm-weevil-treatment-san-diego.html">Palm weevil prevention &amp; treatment</a><a href="{relative_root}quarterly-palm-care-san-diego.html">Annual palm protection</a><a href="{relative_root}urban-forest-palm-documentation.html">Urban forest support</a><a href="{relative_root}palm-removal-coordination.html">Palm removal coordination</a><a href="{relative_root}palm-sourcing-installation.html">Palm sourcing and installation</a></div>
+    <div><h2>Resources</h2><a href="{relative_root}sapw.html">Palm weevil and Canary palm photos</a><a href="{relative_root}about.html">About</a><a href="{relative_root}palm-proof-examples.html">Field work</a><a href="{relative_root}palm-journal-new.html">Palm Journal</a><a href="{relative_root}palm-faq-san-diego.html">Palm FAQ</a><a href="{relative_root}report-a-palm.html">Report a palm</a></div>
   </div>
-  <p class="footer-service-areas">Based in Old Escondido · Serving North County and San Diego County. <a href="{relative_root}palm-care-escondido.html">Escondido palm care</a> · <a href="{relative_root}palm-care-poway.html">Poway palm care</a> · <a href="{relative_root}palm-care-rancho-santa-fe.html">Rancho Santa Fe palm care</a></p>
+  <p class="footer-service-areas">Based in Old Escondido · Serving North County and San Diego County. <a href="{relative_root}palm-care-escondido.html">Escondido palm care</a> <a href="{relative_root}palm-care-poway.html">Poway palm care</a> <a href="{relative_root}palm-care-rancho-santa-fe.html">Rancho Santa Fe palm care</a></p><p class="footer-service-areas"><strong>Florida inquiries</strong> <a href="{relative_root}jacksonville-palm-health.html">Jacksonville-area inquiries</a> <a href="{relative_root}jacksonville-mature-palm-sourcing.html">Jacksonville palm sourcing</a></p>
   <p class="footer-legal">{licensing_statement}</p>
 </footer>
 <script src="{relative_root}site-assets/site.js?v={asset_version('site-assets/site.js')}" defer></script>
@@ -220,7 +220,7 @@ def mobile_contact(relative_root: str = "./", residential_primary: bool = False)
     action_anchor = "homeowner-inquiry" if residential_primary else "organization-inquiry"
     action_event = "homeowner-inquiry-initiation" if residential_primary else "organization-inquiry-initiation"
     return f"""<aside class="mobile-contact-bar" aria-label="Quick contact">
-  <a data-conversion="call" href="tel:2624923135">Call or Text</a>
+  <a data-conversion="call" href="tel:2624923135">Call</a><a data-conversion="text" href="sms:+12624923135">Text</a>
   <a data-conversion="{action_event}" href="{relative_root}palm-records-monitoring-verification.html#{action_anchor}">{action_label}</a>
 </aside>"""
 

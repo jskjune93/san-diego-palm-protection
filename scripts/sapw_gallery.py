@@ -24,6 +24,7 @@ def render():
 <meta name="robots" content="index,follow,max-image-preview:large">
 </head>
 <body class="sapw-raw">
+<a class="skip-link" href="#main">Skip to photographs</a><nav class="gallery-contact" aria-label="Gallery navigation"><a href="./index.html">SDPP home</a><a href="./palm-journal-new.html">Palm Journal</a><a data-conversion="call" href="tel:2624923135">Call</a><a data-conversion="text" href="sms:+12624923135">Text</a></nav>
 <div class="sapw-raw-titles"><h1 class="sapw-raw-heading">SOUTH AMERICAN PALM WEEVIL.</h1><p class="sapw-raw-subheading">CANARY ISLAND DATE PALM DESTRUCTION.</p></div>
 <p class="sapw-raw-host-note">Canary Island date palms remain the primary local target. Chilean wine and Bismarck palms are confirmed California hosts too. <a href="./south-american-palm-weevil-treatment-san-diego.html">See prevention and treatment.</a></p>
 {youtube_preview('A3HuLiahFcY', 'Palm weevil field examination', './images/field-video/palm-weevil-examination.jpg', 'A field examination from my San Diego video record. This footage does not diagnose another palm.')}
