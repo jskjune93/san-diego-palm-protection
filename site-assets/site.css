@@ -251,3 +251,5 @@ form{max-width:900px}fieldset{border:1px solid var(--line);padding:22px;margin:0
 @media (max-width: 700px) {
   .field-photo-selection { grid-template-columns: 1fr; }
 }
+
+.journal-index .journal-questions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.journal-index .journal-questions a{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:10px 14px;border-radius:6px;background:#efe7d8;color:#153b2c;font-weight:700;text-decoration:none}.journal-index .journal-questions a:hover,.journal-index .journal-questions a:focus-visible{text-decoration:underline}
