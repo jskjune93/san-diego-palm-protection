@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from field_content_contract import validate_contract as _field_contract
+_field_contract()
+
 from html import escape
 from pathlib import Path
 import json
@@ -905,7 +908,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-# ACT-764 approval-only staging contract; no private intake is read by this generator.
-from field_content_contract import validate_contract as _field_contract
-_field_contract()
