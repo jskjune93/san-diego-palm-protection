@@ -5,3 +5,26 @@ work/
 
 *.sqlite
 *.sqlite-*
+
+# Local credentials and private runtime material (never production artifacts)
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.vercel/
+.next/
+node_modules/
+coverage/
+*.tsbuildinfo
+*.log
+*.tmp
+.cache/
+tmp/
+
+# ACT-758: local secrets are excluded; blank example may be versioned.
+.env
+.env.*
+!.env.example

@@ -63,12 +63,29 @@ function json(response, status, payload) {
   return response.json(payload);
 }
 
+// Vercel must expose raw bytes: do not parse attacker-controlled JSON first.
+export const config = { api: { bodyParser: false } };
+
 async function bodyFrom(request) {
-  if (request.body && typeof request.body === "object") return request.body;
-  const raw = typeof request.body === "string" ? request.body : "";
-  if (Buffer.byteLength(raw) > MAX_BODY_BYTES) throw new Error("body_too_large");
-  if ((request.headers["content-type"] || "").includes("application/json")) return JSON.parse(raw || "{}");
-  return Object.fromEntries(new URLSearchParams(raw));
+  const declared = request.headers['content-length'];
+  if (declared !== undefined && (!/^\d+$/.test(String(declared)) || Number(declared) > MAX_BODY_BYTES)) throw new Error('body_too_large');
+  const chunks = [];
+  let bytes = 0;
+  const append = chunk => {
+    if (!Buffer.isBuffer(chunk) && typeof chunk !== 'string' && !(chunk instanceof Uint8Array)) throw new Error('raw_body_required');
+    const part = Buffer.from(chunk);
+    bytes += part.length;
+    if (bytes > MAX_BODY_BYTES) throw new Error('body_too_large');
+    chunks.push(part);
+  };
+  if (request.body !== undefined && request.body !== null) append(request.body);
+  else if (request[Symbol.asyncIterator]) { for await (const chunk of request) append(chunk); }
+  else throw new Error('raw_body_required');
+  const raw = Buffer.concat(chunks, bytes).toString('utf8');
+  const body = (request.headers['content-type'] || '').includes('application/json')
+    ? JSON.parse(raw || '{}') : Object.fromEntries(new URLSearchParams(raw));
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('invalid_body');
+  return body;
 }
 
 function requestIp(request) {
@@ -168,6 +185,33 @@ async function deliver(payload, fetcher) {
   return Boolean(response.id);
 }
 
+// CRM is a secondary destination; email remains the verified delivery boundary.
+async function deliverCRM(kind, fields, inquiryId, attribution, fetcher, warn) {
+  const endpoint=process.env.SDPP_CRM_LEAD_ENDPOINT;
+  const secret=process.env.INTERNAL_WEBHOOK_SECRET;
+  const warning=reason=>{try{warn({event:'sdpp_crm_retryable',inquiry_id:inquiryId,reason,email_delivered:true});}catch{/* A logging failure must not change confirmed email delivery. */}};
+  if(!endpoint||!secret||secret.length<32){warning('unconfigured');return;}
+  let url;try{url=new URL(endpoint);}catch{warning('invalid_endpoint');return;}
+  if(url.protocol!=='https:'||url.username||url.password){warning('invalid_endpoint');return;}
+  const headers={'Content-Type':'application/json','x-internal-webhook-secret':secret};
+  if(url.hostname.endsWith('.chatgpt.site')){
+    if(url.origin!=='https://sdpp-sales-desk.san-diego-pa-2324.chatgpt.site'||url.pathname!=='/api/leads'){warning('invalid_sites_destination');return;}
+    const serviceToken=process.env.SDPP_CRM_SITES_SERVICE_TOKEN;
+    if(!serviceToken){warning('sites_service_access_unconfigured');return;}
+    headers['OAI-Sites-Authorization']=`Bearer ${serviceToken}`;
+  }
+  const controller=new AbortController();let timer;
+  try {
+    const send=async()=>{
+      const result=await fetcher(url.href,{method:'POST',redirect:'error',signal:controller.signal,headers,body:JSON.stringify({schema_version:1,inquiry_id:inquiryId,kind,fields,attribution:attributionRows(attribution)})});
+      if(!result.ok)throw new Error('crm_delivery_failed');
+      const body=await result.json();if(body.ok!==true||body.inquiry_id!==inquiryId)throw new Error('crm_readback_failed');
+    };
+    await Promise.race([send(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('crm_timeout')),1200);})]);
+  }catch(error){warning(error.message==='crm_timeout'?'timeout':'delivery_unconfirmed');}
+  finally{clearTimeout(timer);controller.abort();}
+}
+
 export async function handleInquiry(request, response, dependencies = {}) {
   const fetcher = dependencies.fetch || fetch;
   if (request.method === "GET") {
@@ -188,13 +232,13 @@ export async function handleInquiry(request, response, dependencies = {}) {
   let body;
   try {
     body = await bodyFrom(request);
-  } catch {
-    return json(response, 400, { ok: false, message: "The inquiry could not be read. Please review the form and try again." });
+  } catch (error) {
+    return json(response, error.message === "body_too_large" ? 413 : 400, { ok: false, message: "The inquiry could not be read. Please review the form and try again." });
   }
   if (text(body.website)) return json(response, 400, { ok: false, message: "The inquiry could not be accepted." });
 
   const kind = text(body.inquiry_type, 30);
-  const definition = fieldSets[kind];
+  const definition = Object.hasOwn(fieldSets, kind) ? fieldSets[kind] : undefined;
   if (!definition) return json(response, 400, { ok: false, message: "Choose a valid inquiry type." });
   const data = Object.fromEntries(definition.fields.map(([, name]) => [name, text(body[name])]));
   if (definition.required.some(name => !data[name]) || !validEmail(data.email)) {
@@ -205,8 +249,12 @@ export async function handleInquiry(request, response, dependencies = {}) {
   if (rateLimited(ip)) {
     return json(response, 429, { ok: false, message: "Too many recent attempts. Please wait a few minutes or use the email link." });
   }
-  if (!await verifyTurnstile(text(body["cf-turnstile-response"], 4096), ip, fetcher)) {
-    return json(response, 400, { ok: false, message: "The security check was not completed. Please try again." });
+  try {
+    if (!await verifyTurnstile(text(body["cf-turnstile-response"], 4096), ip, fetcher)) {
+      return json(response, 400, { ok: false, message: "The security check was not completed. Please try again." });
+    }
+  } catch {
+    return json(response, 503, { ok: false, message: "The security check is temporarily unavailable. Please try again later." });
   }
 
   const idempotencyKey = text(request.headers["x-idempotency-key"], 128);
@@ -219,6 +267,7 @@ export async function handleInquiry(request, response, dependencies = {}) {
   } catch {
     return json(response, 502, { ok: false, message: "Delivery could not be confirmed. Please use the email link or call or text SDPP." });
   }
+  await deliverCRM(kind,data,idempotencyKey,body.attribution,fetcher,dependencies.warn||console.warn);
   return json(response, 200, {
     ok: true,
     verified: true,

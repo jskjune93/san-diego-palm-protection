@@ -21,7 +21,7 @@ function response() {
 }
 
 function request(body, overrides = {}) {
-  return {
+  const result = {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -40,6 +40,8 @@ function request(body, overrides = {}) {
     },
     ...overrides,
   };
+  result.body = JSON.stringify(result.body);
+  return result;
 }
 
 const providerSuccess = async url => {
@@ -150,3 +152,91 @@ for (const kind of ["homeowner", "organization"]) {
 }
 
 console.log("Inquiry endpoint validation passed: optional source attribution reaches both inquiry emails safely; Turnstile and provider confirmation still gate verified delivery.");
+
+// Stage 1: raw byte boundary, including the actual streamed server request shape.
+import { Readable } from 'node:stream';
+import { config } from '../api/inquiry.mjs';
+assert.equal(config.api.bodyParser, false);
+for (const body of ['x'.repeat(24001), JSON.stringify({concern:'🌴'.repeat(7000)})]) {
+  const req=request({}); req.body=body;
+  const res=response();let called=false;
+  await handleInquiry(req,res,{fetch:async()=>{called=true;throw Error('must not reach provider');}});
+  assert.equal(res.statusCode,413);assert.equal(called,false);
+}
+for (const body of [{inquiry_type:'homeowner'},'[]','null','{bad json']) {
+  const req=request({});req.body=body;const res=response();
+  await handleInquiry(req,res,{fetch:providerSuccess});assert.equal(res.statusCode,400);
+}
+{
+  const template=request({}); const req=Readable.from([Buffer.from(template.body.slice(0,40)),Buffer.from(template.body.slice(40))]);
+  Object.assign(req,{method:'POST',headers:template.headers});const res=response();
+  await handleInquiry(req,res,{fetch:providerSuccess});assert.equal(res.statusCode,200);
+}
+{
+  const template=request({});const req=Readable.from([Buffer.alloc(12001,120),Buffer.alloc(12000,120)]);
+  Object.assign(req,{method:'POST',headers:template.headers});const res=response();
+  await handleInquiry(req,res,{fetch:providerSuccess});assert.equal(res.statusCode,413);
+}
+for (const mode of ['transport','invalid-json']) {
+  const res=response();let delivered=false;
+  await handleInquiry(request({}),res,{fetch:async url=>{
+    if(url.includes('api.resend.com')){delivered=true;throw Error('unexpected delivery');}
+    if(mode==='transport')throw Error('network unavailable');
+    return {ok:true,json:async()=>{throw Error('malformed provider JSON');}};
+  }});
+  assert.equal(res.statusCode,503);assert.equal(delivered,false);
+}
+{
+ const req=request({});req.headers['content-length']='24001';const res=response();
+ await handleInquiry(req,res,{fetch:providerSuccess});assert.equal(res.statusCode,413);
+}
+console.log('Stage 1 raw-body and Turnstile failure regressions passed.');
+
+for (const inquiry_type of ['constructor','__proto__','toString']) {
+  const res=response(); await handleInquiry(request({inquiry_type}),res,{fetch:providerSuccess}); assert.equal(res.statusCode,400);
+}
+
+// Stage 3: CRM failure never turns a confirmed email into a failed submission.
+for(const kind of ['homeowner','organization']){
+  Object.assign(process.env,{SDPP_CRM_LEAD_ENDPOINT:'https://crm.example.test/api/leads',INTERNAL_WEBHOOK_SECRET:'SYNTHETIC_ONLY_'.repeat(4)});
+  let captured;const warnings=[];const res=response();
+  await handleInquiry(request({inquiry_type:kind,contact_name:'Synthetic Manager',organization:'Synthetic HOA',role:'Manager',property_or_service_area:'Synthetic city',desired_service:'Assessment',support_requested:'Synthetic request'}),res,{warn:v=>warnings.push(v),fetch:async(url,options)=>{
+    if(url==='https://crm.example.test/api/leads'){captured=JSON.parse(options.body);assert.equal(options.headers['x-internal-webhook-secret'],process.env.INTERNAL_WEBHOOK_SECRET);assert.equal(options.redirect,'error');return {ok:true,json:async()=>({ok:true,inquiry_id:captured.inquiry_id})};}
+    return providerSuccess(url);
+  }});
+  assert.equal(res.statusCode,200);assert.equal(captured.kind,kind);assert.equal(captured.fields['cf-turnstile-response'],undefined);assert.equal(warnings.length,0);
+}
+for(const failure of ['network','timeout','unconfigured','wrong_readback']){
+ const warnings=[],res=response();if(failure==='unconfigured')delete process.env.SDPP_CRM_LEAD_ENDPOINT;
+ await handleInquiry(request({}),res,{warn:v=>warnings.push(v),fetch:async(url)=>{
+   if(url==='https://crm.example.test/api/leads'){
+     if(failure==='timeout')return new Promise(()=>{});
+     if(failure==='network')throw new Error('synthetic CRM unavailable');
+     return {ok:true,json:async()=>({ok:true,inquiry_id:'wrong'})};
+   }
+   return providerSuccess(url);
+ }});
+ assert.equal(res.statusCode,200);assert.equal(res.payload.verified,true);assert.equal(warnings.length,1);assert.equal(warnings[0].event,'sdpp_crm_retryable');assert.equal(warnings[0].email_delivered,true);
+ process.env.SDPP_CRM_LEAD_ENDPOINT='https://crm.example.test/api/leads';
+}
+delete process.env.SDPP_CRM_LEAD_ENDPOINT;delete process.env.INTERNAL_WEBHOOK_SECRET;
+console.log('Stage 3 CRM handoff, bounded timeout and email-only fallback passed.');
+
+// Sites private service access never supplies browser identity or leaves its exact destination.
+for(const mode of ['valid','missing','wrong-site']){
+ process.env.SDPP_CRM_LEAD_ENDPOINT=mode==='wrong-site'?'https://unrelated.chatgpt.site/api/leads':'https://sdpp-sales-desk.san-diego-pa-2324.chatgpt.site/api/leads';
+ process.env.INTERNAL_WEBHOOK_SECRET='SYNTHETIC_ONLY_'.repeat(4);
+ if(mode==='missing')delete process.env.SDPP_CRM_SITES_SERVICE_TOKEN;else process.env.SDPP_CRM_SITES_SERVICE_TOKEN='SYNTHETIC_SITE_SERVICE';
+ let crmCalls=0;const warnings=[],res=response();
+ await handleInquiry(request({}),res,{warn:x=>warnings.push(x),fetch:async(url,options)=>{
+  if(url.includes('.chatgpt.site')){crmCalls++;assert.equal(options.headers['OAI-Sites-Authorization'],'Bearer SYNTHETIC_SITE_SERVICE');assert.equal(options.headers['x-internal-webhook-secret'],process.env.INTERNAL_WEBHOOK_SECRET);assert.equal(options.redirect,'error');return {ok:true,json:async()=>({ok:true,inquiry_id:JSON.parse(options.body).inquiry_id})};}
+  return providerSuccess(url);
+ }});
+ assert.equal(res.statusCode,200);assert.equal(crmCalls,mode==='valid'?1:0);assert.equal(warnings.length,mode==='valid'?0:1);
+}
+delete process.env.SDPP_CRM_LEAD_ENDPOINT;delete process.env.INTERNAL_WEBHOOK_SECRET;delete process.env.SDPP_CRM_SITES_SERVICE_TOKEN;
+console.log('Sites service access is destination-bound; missing access preserves email delivery.');
+
+{
+ const res=response();await handleInquiry(request({}),res,{fetch:providerSuccess,warn:()=>{throw Error('synthetic logger failure');}});assert.equal(res.statusCode,200);
+}
