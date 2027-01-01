@@ -1,0 +1,14 @@
+{
+  "brand": "San Diego Palm Protection \u2014 The Palm Weevil Company",
+  "schema_version": 1,
+  "publisher_status": "PAUSED",
+  "automatic_publication": false,
+  "required_release_evidence": [
+    "source_case",
+    "source_sha256",
+    "explicit_owner_approval",
+    "sanitized_derivative_hashes",
+    "approved_public_proof_export"
+  ],
+  "private_drafts_are_not_public_exports": true
+}
